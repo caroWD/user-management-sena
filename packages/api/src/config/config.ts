@@ -12,4 +12,8 @@ export const {
   DATABASE_PASSWORD = 'root',
   DATABASE_NAME = 'user_management',
   SALT_ROUNDS = '10',
+  JWT_ALG = 'HS256',
+  JWT_CLAIMS = 'urn:example:claim',
+  JWT_ISSUER = 'urn:example:issuer',
+  JWT_SECRET = 'a-string-secret-at-least-256-bits-long',
 } = process.env

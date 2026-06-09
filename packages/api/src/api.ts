@@ -3,14 +3,21 @@ import cookieParser from 'cookie-parser'
 import { PORT } from './config/config'
 import { corsMiddleware } from './middlewares/cors-middleware'
 import { errorHandlerMiddleware } from './middlewares/error-handler-middleware'
+import { sessionMiddleware } from './middlewares/session-middleware'
+import { tokenMiddleware } from './middlewares/token-middleware'
+import { userRouter } from './modules/users/infrastructure/user-router'
+
+const basePath = '/api/v01'
 
 const api = express()
 
 api.use(express.json())
 api.use(corsMiddleware())
 api.use(cookieParser())
+api.use(sessionMiddleware())
+api.use(tokenMiddleware)
 
-api.get('/', (_, res) => res.send('Hello world!'))
+api.use(`${basePath}/user`, userRouter)
 
 api.use(errorHandlerMiddleware)
 
